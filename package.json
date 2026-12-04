@@ -1,0 +1,138 @@
+{
+  "name": "ghost-buddy-for-kiro",
+  "displayName": "Ghost Buddy for Kiro",
+  "description": "A ghost in the Kiro sidebar that acts out what the agent is doing: reading, coding, running commands, loading tools, and reacting to failures.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LeonGeldsch/ghost-buddy-for-kiro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LeonGeldsch/ghost-buddy-for-kiro/issues"
+  },
+  "homepage": "https://github.com/LeonGeldsch/ghost-buddy-for-kiro#readme",
+  "engines": {
+    "vscode": "^1.71.0",
+    "node": ">=22.18.0"
+  },
+  "categories": [
+    "AI",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "kiro",
+    "ghost",
+    "mascot",
+    "companion",
+    "agent",
+    "ai",
+    "sidebar",
+    "status"
+  ],
+  "activationEvents": [
+    "onView:ghostBuddy.view",
+    "onCommand:ghostBuddy.previewPose",
+    "onCommand:ghostBuddy.showStatus"
+  ],
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "vscode:prepublish": "npm run build",
+    "test": "npm run build && node --import ./test/helpers/setup.ts --test --test-timeout=30000 --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-include=\"media/panel/**/*.ts\" --test-coverage-exclude=\"**/*.test.ts\" --test-coverage-exclude=\"**/*.d.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"src/**/*.test.ts\" \"media/**/*.test.ts\" \"test/*.test.ts\"",
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "render": "npm run build && node scripts/render-poses.ts",
+    "icon": "npm run build && node scripts/render-icon.ts",
+    "readme-image": "npm run build && node scripts/render-readme.ts",
+    "probe": "npm run build && node scripts/probe-pose.ts",
+    "replay": "node scripts/replay.ts",
+    "live": "node scripts/live.ts"
+  },
+  "icon": "media/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ghostBuddy.previewPose",
+        "title": "Preview Pose",
+        "category": "Ghost Buddy",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ghostBuddy.stopPreview",
+        "title": "Stop Preview",
+        "category": "Ghost Buddy",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ghostBuddy.showStatus",
+        "title": "Show Status",
+        "category": "Ghost Buddy"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ghostBuddy.previewPose",
+          "when": "view == ghostBuddy.view && !ghostBuddy.previewing",
+          "group": "navigation"
+        },
+        {
+          "command": "ghostBuddy.stopPreview",
+          "when": "view == ghostBuddy.view && ghostBuddy.previewing",
+          "group": "navigation"
+        },
+        {
+          "command": "ghostBuddy.showStatus",
+          "when": "view == ghostBuddy.view",
+          "group": "status"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ghostBuddy.stopPreview",
+          "when": "ghostBuddy.previewing"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ghost Buddy for Kiro",
+      "properties": {
+        "ghostBuddy.minPoseSeconds": {
+          "type": "number",
+          "default": 2.5,
+          "minimum": 0,
+          "maximum": 15,
+          "description": "Minimum seconds the ghost holds each tool pose, so tools that finish instantly are still visible. Errors and denials hold the same time. Thinking holds at most 1 second."
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "ghostBuddy.view",
+          "name": "Ghost Buddy",
+          "icon": "media/view-icon.svg"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "@types/vscode": "1.71.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.7.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

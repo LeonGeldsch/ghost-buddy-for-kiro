@@ -1,0 +1,43 @@
+name: Bug report
+description: The ghost does something wrong, or nothing at all.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What the ghost did, and what you expected it to do.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: 'Output of "Ghost Buddy: Show Status"'
+      description: >-
+        Run it from the Command Palette or the panel's "..." menu and copy the
+        message. It contains counts and times only, nothing from your sessions.
+      render: text
+  - type: input
+    id: kiro
+    attributes:
+      label: Kiro version
+      description: Help → About in Kiro IDE, or `kiro --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [macOS, Linux, Windows]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ghost Buddy version
+      description: Shown in the Extensions view.
+  - type: markdown
+    attributes:
+      value: >-
+        Please do not attach transcript files from `~/.kiro/sessions`: they
+        contain everything said in a session, including code and commands.

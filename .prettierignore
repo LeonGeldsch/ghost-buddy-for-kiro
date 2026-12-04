@@ -1,0 +1,5 @@
+# Generated or not ours to format.
+dist/
+out/
+package-lock.json
+*.vsix

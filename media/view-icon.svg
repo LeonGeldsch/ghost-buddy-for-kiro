@@ -1,0 +1,12 @@
+<!-- The panel's icon where its name does not fit (activity bar, collapsed views).
+     Kiro uses it as a single-colour mask in the theme's icon colour, so only the
+     shape counts: the ghost's silhouette with its eyes cut out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <path
+    fill="#000"
+    fill-rule="evenodd"
+    d="M4.5 11a7.5 7.5 0 0 1 15 0v9.5l-2.5-1.6-2.5 1.6-2.5-1.6-2.5 1.6-2.5-1.6-2.5 1.6z
+       M9.2 9.2a1.2 1.6 0 1 0 0 3.2a1.2 1.6 0 1 0 0-3.2z
+       M14.8 9.2a1.2 1.6 0 1 0 0 3.2a1.2 1.6 0 1 0 0-3.2z"
+  />
+</svg>

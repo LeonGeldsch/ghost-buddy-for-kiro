@@ -1,0 +1,11 @@
+# Build output
+*.vsix
+
+# Rendered previews from test/preview.js and test/probe.js
+out/
+
+node_modules/
+.DS_Store
+
+# Built by scripts/build.js
+dist/

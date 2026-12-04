@@ -1,0 +1,25 @@
+{
+  // Type checks only; esbuild compiles and bundles (scripts/build.js), and Node runs
+  // the tests from .ts directly (type stripping), so nothing is emitted here.
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    // Files are ES modules resolved like a bundler does, with .ts extensions in
+    // imports, which is what both esbuild and Node's type stripping accept.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    // Node can only strip types, not compile enums, namespaces or parameter properties.
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+    "lib": ["es2022", "dom"],
+    "types": ["node", "vscode"],
+    "allowJs": true,
+    "checkJs": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*", "media/panel/**/*", "scripts/**/*", "test/**/*.ts"],
+  "exclude": ["out", "dist"]
+}

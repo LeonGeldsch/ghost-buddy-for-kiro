@@ -1,0 +1,26 @@
+# Weekly update pull requests for the dev dependencies and the CI actions.
+# There are no runtime dependencies, so none of these ship to users.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-dependencies:
+        dependency-type: development
+    ignore:
+      # typescript-eslint supports TypeScript only below 6.1 for now; remove this
+      # once a typescript-eslint update raises its peer range.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+      # @types/node follows the oldest Node the build supports (.nvmrc, engines).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      # @types/vscode must match engines.vscode, not the latest VS Code.
+      - dependency-name: "@types/vscode"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

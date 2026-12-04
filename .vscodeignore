@@ -1,0 +1,12 @@
+# The package holds only what Kiro needs: everything is left out, then the built
+# files, the icons, the README and the license are let back in, with the changelog (vsce adds
+# package.json itself). A new folder therefore never leaks into the package; a new
+# file the extension needs at runtime must be added here.
+**
+!dist/extension.cjs
+!dist/ghost.html
+!media/icon.png
+!media/view-icon.svg
+!README.md
+!LICENSE
+!CHANGELOG.md

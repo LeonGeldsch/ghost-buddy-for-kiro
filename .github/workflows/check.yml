@@ -1,0 +1,44 @@
+# Runs the full check (format, lint, types, build, tests with 100% coverage) on
+# every push to main and every pull request, on all three platforms, and builds
+# the extension package once.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  package:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx --yes @vscode/vsce package -o ghost-buddy-for-kiro.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-buddy-for-kiro.vsix
+          path: ghost-buddy-for-kiro.vsix
