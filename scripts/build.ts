@@ -59,7 +59,7 @@ export async function build(): Promise<void> {
   fs.writeFileSync(path.join(dist, "ghost.html"), stitchPanel(html, css, js));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.main) {
   build().catch((err: unknown) => {
     console.error(err instanceof Error ? err.message : err);
     process.exit(1);

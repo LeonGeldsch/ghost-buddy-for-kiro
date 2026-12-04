@@ -115,8 +115,9 @@ test("the status command reports on the watcher activate() started", async () =>
   await fake.commands.get("ghostBuddy.showStatus")!();
   const [message, options] = fake.infos[0];
   assert.match(message, /Ghost Buddy is following 1 Kiro session/);
-  assert.match(
-    (options as { detail: string }).detail,
-    /Sessions folder: ~\/\.kiro\/sessions/,
+  assert.ok(
+    (options as { detail: string }).detail.includes(
+      `Sessions folder: ${path.join("~", ".kiro", "sessions")}`,
+    ),
   );
 });
