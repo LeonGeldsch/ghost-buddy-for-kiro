@@ -5,3 +5,15 @@ All notable changes to Ghost Buddy for Kiro are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.0.1] - 2026-12-04
+
+### Added
+
+- First release: a ghost in the Explorer sidebar that acts out what the Kiro
+  agent is doing in this workspace, from Kiro's session transcripts. It reads,
+  writes code, browses, runs commands, uses and loads tools, summons helpers,
+  waits for you and naps, and reacts to failed, denied and broken tool calls.
+- **Ghost Buddy: Preview Pose** to see every pose and mood, and **Ghost Buddy:
+  Show Status** to check what the ghost follows.
+- The `ghostBuddy.minPoseSeconds` setting for how long each pose shows.

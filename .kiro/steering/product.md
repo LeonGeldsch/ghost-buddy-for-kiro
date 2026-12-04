@@ -75,4 +75,4 @@ On the gears pose, both `oops` and `denied` freeze the gears (`animation-play-st
 - The name is "Ghost Buddy for Kiro" (IDs `ghostBuddy.*`, extension `ghost-buddy-for-kiro`): "for Kiro" says what it works with, without looking like an official Kiro product. It is unofficial and not affiliated with Kiro; the README says so.
 - The icon is the waving pose without the "!", which sets it apart from Kiro's plain ghost logo.
 - License: MIT, copyright "LeonGeldsch".
-- `"publisher"` in `package.json` is still `local` until the Open VSX namespace exists.
+- Published on Open VSX in the namespace `leongeldsch` (`"publisher"` in `package.json`), so the extension ID is `leongeldsch.ghost-buddy-for-kiro`. It can never change without losing the installs.

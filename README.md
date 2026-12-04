@@ -35,9 +35,21 @@ Kiro team.
 
 ## Install
 
-There is no published release yet, so build it from source. You need Node.js
-22.18 or later (the build script runs TypeScript directly; `.nvmrc` pins 22).
-The built extension itself runs in Kiro's own runtime.
+In Kiro, open the Extensions view, search for **Ghost Buddy for Kiro** and click
+**Install**. Kiro gets its extensions from
+[Open VSX](https://open-vsx.org/extension/leongeldsch/ghost-buddy-for-kiro).
+The **Ghost Buddy** panel appears in the Explorer sidebar; expand it and drag it
+where you like.
+
+Each version's `.vsix` is also attached to its
+[GitHub release](https://github.com/LeonGeldsch/ghost-buddy-for-kiro/releases).
+Install it with `kiro --install-extension ghost-buddy-for-kiro.vsix`, then run
+**Developer: Reload Window**.
+
+### From source
+
+You need Node.js 22.18 or later (the build script runs TypeScript directly;
+`.nvmrc` pins 22). The built extension itself runs in Kiro's own runtime.
 
 ```sh
 git clone <this repo> ghost-buddy-for-kiro
@@ -47,8 +59,7 @@ npx @vscode/vsce package -o ghost-buddy-for-kiro.vsix
 kiro --install-extension ghost-buddy-for-kiro.vsix --force
 ```
 
-Then run **Developer: Reload Window**. The **Ghost Buddy** panel appears in the
-Explorer sidebar; expand it and drag it where you like.
+Then run **Developer: Reload Window**.
 
 ## Use
 
