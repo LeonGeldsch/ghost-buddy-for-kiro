@@ -32,6 +32,7 @@ Kiro team.
 | Not allowed…                   | A tool call is denied or blocked                                                                                           |
 | Something broke                | A turn ends in an error                                                                                                    |
 | Stopped!                       | A turn is cancelled                                                                                                        |
+| Done                           | A turn that ran tools finishes without asking you anything                                                                 |
 
 ## Install
 

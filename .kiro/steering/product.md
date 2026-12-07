@@ -35,6 +35,7 @@ A mood is layered on top of a pose for a few seconds, then fades back to the pos
 | `oops`                      | A tool result with `success: false`             | `>_<` eyes, frown, sweat drop, short shake, prop outline turns red                      |
 | `denied` (Not allowed…)     | A tool denied by the user or blocked by Kiro    | sad brows, tears, pale body, prop outline red                                           |
 | `crashed` (Something broke) | Turn ends with `session_pause` status `failed`  | spinning spiral eyes, stars circling the head, sticking plaster, wavy mouth, woozy sway |
+| `done` (Done)               | Turn ran a tool, ends without error or question | happy arc eyes, smile, green check pops in upper right, green label, small hop          |
 | `stopped` (Stopped!)        | Turn ends with `session_pause` status `aborted` | normal eyes with raised brows, small "o" mouth, red "!", small jump                     |
 
 The `oops` label names what failed, from the pose of the tool that failed (`FAILED` in `media/panel/poses.ts`, the only copy):
@@ -68,7 +69,7 @@ On the gears pose, both `oops` and `denied` freeze the gears (`animation-play-st
 
 ## Preview menu
 
-`Ghost Buddy: Preview Pose` (▶ in the panel title bar) lists every combination, built by `previewList()` in `media/panel/poses.ts` from `POSES`, `MOODS` and `FAILED`: Poses (every pose), Tool failed and Not allowed (every pose with a `FAILED` label), Turn ended (every mood with `turnEnd`). That is 27 entries today. "Play all" goes through all of them. A new pose or mood appears in the menu and in `test/preview.js` on its own; add an `example` (and `kind` for a tool pose) so its preview has a detail line. Previews replace whatever is queued in the panel. While any preview runs (a single one or Play all), the ▶ title-bar button turns into ■ (`ghostBuddy.stopPreview`, context key `ghostBuddy.previewing`); stopping shows what the agent is doing. A real agent event or closing the panel also ends the preview.
+`Ghost Buddy: Preview Pose` (▶ in the panel title bar) lists every combination, built by `previewList()` in `media/panel/poses.ts` from `POSES`, `MOODS` and `FAILED`: Poses (every pose), Tool failed and Not allowed (every pose with a `FAILED` label), Turn ended (every mood with `turnEnd`). That is 28 entries today. "Play all" goes through all of them. A new pose or mood appears in the menu and in `test/preview.js` on its own; add an `example` (and `kind` for a tool pose) so its preview has a detail line. Previews replace whatever is queued in the panel. While any preview runs (a single one or Play all), the ▶ title-bar button turns into ■ (`ghostBuddy.stopPreview`, context key `ghostBuddy.previewing`); stopping shows what the agent is doing. A real agent event or closing the panel also ends the preview.
 
 ## Name, icon and license
 

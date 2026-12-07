@@ -6,6 +6,7 @@
   --cheek: #ffb3d1;
   --amber: #f5a524;
   --red: #ff5c7a;
+  --green: #3fb67a;
 }
 html,
 body {
@@ -47,6 +48,9 @@ svg {
 }
 body[data-mood] #label .what {
   color: var(--red);
+}
+body[data-mood="done"] #label .what {
+  color: var(--green);
 }
 body[data-pose="waiting"]:not([data-mood]) #label .what {
   color: var(--amber);
@@ -152,6 +156,7 @@ body[data-pose="waiting"]:not([data-mood]) #label .what {
 
 [data-eyes="open"] #eyes-open,
 [data-eyes="closed"] #eyes-closed,
+[data-eyes="happy"] #eyes-happy,
 [data-eyes="wide"] #eyes-wide,
 [data-eyes="squeeze"] #eyes-squeeze,
 [data-eyes="dizzy"] #eyes-dizzy,
@@ -167,6 +172,7 @@ body[data-pose="waiting"]:not([data-mood]) #label .what {
 [data-extra="tears"] #x-tears,
 [data-extra="stars"] #x-stars,
 [data-extra="alert"] #x-alert,
+[data-extra="check"] #x-check,
 [data-pose="thinking"] #p-think,
 [data-pose="thinking"] #chin-hand,
 [data-pose="coding"] #p-laptop,
@@ -559,6 +565,34 @@ body[data-pose="waiting"]:not([data-mood]) #label .what {
 }
 [data-mood="stopped"] #shake {
   animation: jump 0.5s ease-out 1;
+}
+[data-mood="done"] #shake {
+  animation: hop 0.5s ease-out 1;
+}
+#x-check .pop {
+  animation: pop 0.35s ease-out 1;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes shake {
   0%,

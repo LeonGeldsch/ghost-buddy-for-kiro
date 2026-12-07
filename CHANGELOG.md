@@ -6,6 +6,12 @@ All notable changes to Ghost Buddy for Kiro are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A "Done" mood: when a turn that ran tools finishes without asking you
+  anything, the ghost closes its eyes happily, hops once and shows a green check
+  mark.
+
 ## [0.0.1] - 2026-12-04
 
 ### Added

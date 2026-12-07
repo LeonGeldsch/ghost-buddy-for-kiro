@@ -23,6 +23,10 @@ export interface SessionContext {
   waiting: boolean;
   /** the text the agent has said to the user this turn */
   reply: string;
+  /** a tool ran this turn (denied calls do not count) */
+  ranTool: boolean;
+  /** the turn already ended in an error or was cancelled */
+  broken: boolean;
 }
 
 /** One line of messages.jsonl. Only the fields the ghost reads are listed. */
@@ -91,7 +95,13 @@ function describe(args: unknown): string {
 }
 
 export function newSessionContext(): SessionContext {
-  return { pending: new Map(), waiting: false, reply: "" };
+  return {
+    pending: new Map(),
+    waiting: false,
+    reply: "",
+    ranTool: false,
+    broken: false,
+  };
 }
 
 // Returns the question when a reply ends by asking the user something:
@@ -159,6 +169,8 @@ export function stateFromEvent(
     case "turn_start":
       ctx.waiting = false;
       ctx.reply = "";
+      ctx.ranTool = false;
+      ctx.broken = false;
     // falls through
     case "user":
       // Rejecting an approval also logs a user entry; it is not a new prompt.
@@ -206,14 +218,20 @@ export function stateFromEvent(
     case "session_event": {
       if (p.category !== "session_pause") return null;
       const status = p.context && p.context.status;
-      if (status === "failed") return idle("idle", "crashed");
-      if (status === "aborted") return idle("idle", "stopped");
-      return null;
+      if (status !== "failed" && status !== "aborted") return null;
+      ctx.broken = true;
+      return idle("idle", status === "failed" ? "crashed" : "stopped");
     }
     case "turn_end": {
       pending.clear();
       const question = questionAtEnd(ctx.reply);
+      // Only a turn that did some work is "done"; a plain chat reply is not news.
+      // Most turns write no session_pause at all, so success is the absence of
+      // a failed or aborted one.
+      const done = ctx.ranTool && !ctx.broken;
       ctx.reply = "";
+      ctx.ranTool = false;
+      ctx.broken = false;
       if (question) {
         return {
           state: "waiting",
@@ -222,7 +240,7 @@ export function stateFromEvent(
           ts,
         };
       }
-      return idle("idle");
+      return done ? idle("idle", "done") : idle("idle");
     }
     case "tool_call": {
       let name = String(p.toolName || "");
@@ -245,6 +263,7 @@ export function stateFromEvent(
         state.loads = /(^|::)tool::/.test(id) ? "tool" : "instructions";
       }
       ctx.waiting = false;
+      if (p.status !== "denied") ctx.ranTool = true;
       if (p.toolCallId) {
         pending.set(
           p.toolCallId,

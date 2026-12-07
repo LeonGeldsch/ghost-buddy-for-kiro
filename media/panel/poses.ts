@@ -121,6 +121,15 @@ export const MOODS: Record<string, Mood> = {
     mouth: "wavy",
     extra: "stars",
   },
+  done: {
+    label: "Done",
+    turnEnd: "turn finished after running tools",
+    eyes: "happy",
+    mouth: "smile",
+    extra: "check",
+    look: [0, 0],
+    lean: 0,
+  },
   stopped: {
     label: "Stopped!",
     turnEnd: "turn was cancelled",

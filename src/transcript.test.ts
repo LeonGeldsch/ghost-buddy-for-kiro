@@ -188,6 +188,62 @@ test("turn end: failed is 'crashed', aborted is 'stopped'", () => {
   assert.equal(pause("success"), null);
 });
 
+test("a turn that ran a tool ends as done", () => {
+  const turn = (...payloads: Record<string, unknown>[]) => {
+    const ctx = newSessionContext();
+    event({ type: "turn_start" }, ctx);
+    for (const p of payloads)
+      stateFromEvent({ timestamp: at, payload: p }, ctx);
+    return event({ type: "turn_end" }, ctx);
+  };
+  const ran = { type: "tool_call", toolCallId: "t", toolName: "read_file" };
+  const pause = (status: string) => ({
+    type: "session_event",
+    category: "session_pause",
+    context: { status },
+  });
+  assert.deepEqual(
+    [turn(ran).state, turn(ran).mood],
+    ["idle", "done"],
+    "a tool ran, no pause written",
+  );
+  assert.equal(turn(ran, pause("success")).mood, "done");
+  assert.equal(turn().mood, undefined, "a chat reply without tools");
+  assert.equal(
+    turn({ ...ran, status: "denied" }).mood,
+    undefined,
+    "the only tool was denied",
+  );
+  assert.equal(turn(ran, pause("failed")).mood, undefined, "already crashed");
+  assert.equal(turn(ran, pause("aborted")).mood, undefined, "already stopped");
+  const asks = turn(ran, {
+    type: "assistant",
+    operationType: "Say",
+    content: "Should I commit?",
+  });
+  assert.deepEqual([asks.state, asks.mood], ["waiting", undefined]);
+});
+test("the next turn starts without the last turn's tools or failure", () => {
+  const ctx = newSessionContext();
+  event({ type: "tool_call", toolCallId: "t", toolName: "read_file" }, ctx);
+  event(
+    {
+      type: "session_event",
+      category: "session_pause",
+      context: { status: "failed" },
+    },
+    ctx,
+  );
+  event({ type: "turn_start" }, ctx);
+  assert.deepEqual([ctx.ranTool, ctx.broken], [false, false]);
+  event({ type: "tool_call", toolCallId: "u", toolName: "read_file" }, ctx);
+  assert.equal(event({ type: "turn_end" }, ctx).mood, "done");
+  assert.equal(
+    event({ type: "turn_end" }, ctx).mood,
+    undefined,
+    "turn_end resets too",
+  );
+});
 test("a reply that ends with a question makes the ghost wait", () => {
   const ctx = newSessionContext();
   event(

@@ -96,7 +96,9 @@ test("the preview menu is built from the panel's own poses and moods", async () 
   const all = entries();
   const poses = all.filter((i) => i.preview.group === "Poses").length;
   const tools = all.filter((i) => i.preview.group === "Tool failed").length;
-  assert.equal(all.length, poses + 2 * tools + 2);
+  const turnEnds = all.filter((i) => i.preview.group === "Turn ended").length;
+  assert.equal(turnEnds, 3, "Something broke, Done, Stopped!");
+  assert.equal(all.length, poses + 2 * tools + turnEnds);
   assert.match(items[0].description, new RegExp(`all ${all.length} poses`));
   assert.ok(all.some((i) => i.label === "Loading a tool"));
   assert.ok(all.some((i) => i.label === "Couldn't load the tool"));
@@ -113,7 +115,8 @@ test("Play all goes through every entry, then ends idle", async () => {
   assert.ok(
     seen.has("sleeping") &&
       seen.has("loading+denied") &&
-      seen.has("idle+stopped"),
+      seen.has("idle+stopped") &&
+      seen.has("idle+done"),
   );
   assert.equal(panel.pose, "idle");
 });
