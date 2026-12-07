@@ -47,6 +47,27 @@ Linux, macOS and Windows.
   `.kiro/steering/product.md`. Please keep to them, or say in the pull request
   why one should change.
 
+## Releasing
+
+Releases are published by `.github/workflows/release.yml` when a version tag is
+pushed. Only the maintainer can push tags.
+
+1. Set `"version"` in `package.json` to the new version, for example `0.0.2`.
+2. In `CHANGELOG.md`, move the `[Unreleased]` entries under a new
+   `## [0.0.2] - <date>` heading. The workflow uses that section as the release
+   notes and stops if it is missing.
+3. Commit (`chore: release 0.0.2`), push to `main` and wait for CI to pass.
+4. Tag and push the tag:
+
+   ```sh
+   git tag -a v0.0.2 -m "v0.0.2"
+   git push origin v0.0.2
+   ```
+
+The workflow checks that the tag matches the version and is on `main`, runs
+`npm run check`, publishes the `.vsix` to Open VSX and creates the GitHub
+release with the `.vsix` attached.
+
 ## Privacy
 
 The extension only reads transcripts, on the user's machine. It writes nothing,

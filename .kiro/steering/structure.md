@@ -15,7 +15,7 @@ test/             The end-to-end test and its helpers (test/helpers/)
 dist/             Build output, gitignored; this is what ships
 out/              Renders from the developer tools, gitignored
 docs/             Images for the README (docs/poses.png), not packaged
-.github/          CI (workflows/check.yml) and Dependabot (dependabot.yml)
+.github/          CI (workflows/check.yml), releases (workflows/release.yml) and Dependabot
 .kiro/steering/   This guidance
 ```
 
@@ -47,6 +47,7 @@ docs/             Images for the README (docs/poses.png), not packaged
 | `test/extension.test.ts`                     | End-to-end test of the built extension and page                                                                                                                                                                                                                                                                                             |
 | `test/helpers/`                              | `setup.ts` (loaded before every test: maps `vscode` to the stand-in in `vscode.ts`, and points HOME at an empty folder so no test reads real sessions), `vscode.ts`, `panel.ts` (runs the built page on a stub DOM)                                                                                                                         |
 | `.github/workflows/check.yml`                | CI: `npm run check` on Linux, macOS and Windows for every push to main and every pull request, then builds the `.vsix` as a download                                                                                                                                                                                                        |
+| `.github/workflows/release.yml`              | Release: on a `v*` tag, checks the tag and changelog, runs `npm run check`, publishes to Open VSX by trusted publishing (registered for this file name and the `release` environment) and creates the GitHub release. Steps in `CONTRIBUTING.md`                                                                                            |
 | `.github/dependabot.yml`                     | Weekly update PRs for dev dependencies and actions. TypeScript stays below 6.1 and `@types/vscode` at `engines.vscode`                                                                                                                                                                                                                      |
 | `.gitattributes`                             | LF line endings everywhere, so the format check passes on Windows                                                                                                                                                                                                                                                                           |
 | `.npmrc`                                     | Pins the public npm registry, so `package-lock.json` never records a private mirror (CI cannot reach one) whatever the developer's global npm config says                                                                                                                                                                                   |

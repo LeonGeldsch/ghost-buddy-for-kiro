@@ -1,0 +1,66 @@
+# Publishes a release when a version tag (v1.2.3) is pushed: runs the full check,
+# packages the extension, publishes it to Open VSX and creates the GitHub release
+# with the .vsix attached and the version's CHANGELOG.md section as notes.
+#
+# Open VSX trusts this workflow through trusted publishing, so there is no stored
+# token. The registration on open-vsx.org names this file (release.yml) and the
+# "release" environment: renaming either stops publishing until it is registered
+# again.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # prove this workflow's identity to Open VSX
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # to check that the tag is on main
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Check the tag, the version and the changelog
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in package.json"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME is not on main"
+            exit 1
+          fi
+          awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no entry for $version"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run check
+      - run: npx --yes @vscode/vsce@4.1.1 package -o ghost-buddy-for-kiro.vsix
+      - run: npx --yes ovsx@1.4.0 publish --packagePath ghost-buddy-for-kiro.vsix --trusted-publishing
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" ghost-buddy-for-kiro.vsix
+          --verify-tag --title "$GITHUB_REF_NAME"
+          --notes-file "$RUNNER_TEMP/notes.md"
