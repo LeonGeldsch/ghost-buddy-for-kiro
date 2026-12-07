@@ -2,7 +2,7 @@
   "name": "ghost-buddy-for-kiro",
   "displayName": "Ghost Buddy for Kiro",
   "description": "A ghost in the Kiro sidebar that acts out what the agent is doing: reading, coding, running commands, loading tools, and reacting to failures.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "leongeldsch",
   "license": "MIT",
   "repository": {

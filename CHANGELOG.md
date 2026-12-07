@@ -6,6 +6,8 @@ All notable changes to Ghost Buddy for Kiro are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-07
+
 ### Added
 
 - A "Done" mood: when a turn that ran tools finishes without asking you
