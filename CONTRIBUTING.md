@@ -50,23 +50,42 @@ Linux, macOS and Windows.
 ## Releasing
 
 Releases are published by `.github/workflows/release.yml` when a version tag is
-pushed. Only the maintainer can push tags.
+pushed. Only the maintainer can push tags and approve a release. In Kiro, asking
+the agent to "release 0.0.3" runs these steps through the `release` skill
+(`.kiro/skills/release/SKILL.md`); only the approval in step 5 is left to you.
 
-1. Set `"version"` in `package.json` to the new version, for example `0.0.2`.
-2. In `CHANGELOG.md`, move the `[Unreleased]` entries under a new
-   `## [0.0.2] - <date>` heading. The workflow uses that section as the release
-   notes and stops if it is missing.
-3. Commit (`chore: release 0.0.2`), push to `main` and wait for CI to pass.
+1. Set the new version, for example `0.0.3`:
+
+   ```sh
+   npm version 0.0.3 --no-git-tag-version
+   ```
+
+   `--no-git-tag-version`, because plain `npm version` commits and tags before
+   the changelog is dated.
+
+2. In `CHANGELOG.md`, add a `## [0.0.3] - <date>` heading right below
+   `## [Unreleased]`, so the entries move under it. The workflow uses that
+   section as the release notes and stops if it is missing.
+3. Run `npm run check`, commit (`chore: release 0.0.3`), push to `main` and
+   wait for CI to pass.
 4. Tag and push the tag:
 
    ```sh
-   git tag -a v0.0.2 -m "v0.0.2"
-   git push origin v0.0.2
+   git tag -a v0.0.3 -m "v0.0.3"
+   git push origin v0.0.3
    ```
+
+5. Approve the Release run: in the Actions tab, open it, then **Review
+   deployments**, tick `release` and **Approve and deploy**.
 
 The workflow checks that the tag matches the version and is on `main`, runs
 `npm run check`, publishes the `.vsix` to Open VSX and creates the GitHub
 release with the `.vsix` attached.
+
+If the run fails before the Open VSX step, nothing is published: delete the tag
+(`git push origin :v0.0.3`, `git tag -d v0.0.3`), fix the problem and tag again.
+If it fails after publishing, do not publish the same version again (Open VSX
+rejects it); create the GitHub release by hand from the tag instead.
 
 ## Privacy
 

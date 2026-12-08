@@ -17,6 +17,7 @@ out/              Renders from the developer tools, gitignored
 docs/             Images for the README (docs/poses.png), not packaged
 .github/          CI (workflows/check.yml), releases (workflows/release.yml) and Dependabot
 .kiro/steering/   This guidance
+.kiro/skills/     Agent skills: release (how to cut a release)
 ```
 
 ## Files
