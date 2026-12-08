@@ -6,6 +6,10 @@ All notable changes to Ghost Buddy for Kiro are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The squeezed eyes of a failed tool call are a little smaller.
+
 ## [0.0.2] - 2026-12-07
 
 ### Added
