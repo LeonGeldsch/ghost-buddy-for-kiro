@@ -19,7 +19,8 @@ they contain everything said in a session, including code and commands.
 
 ## Making a change
 
-You need Node.js 22.18 or later (`.nvmrc` pins 22).
+You need Node.js 22.18 or later (`.nvmrc` pins 22); `npm install` stops on
+older versions.
 
 ```sh
 npm install
